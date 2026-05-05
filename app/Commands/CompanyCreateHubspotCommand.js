@@ -2,7 +2,7 @@ import axios from "axios";
 
 export default {
 
-    name: 'hubspot-create',
+    name: 'hubspot-company-create',
     description: 'Create Company in Hubspot',
     arguments: {
 
@@ -15,6 +15,22 @@ export default {
             return;
         }
 
-        /** TF 09 */
+        const url = `https://api.hubapi.com/crm/v3/objects/companies`;
+
+        console.log(url);
+
+        const response = await axios.post(url, {
+            "properties": {
+                "name": "Tech Solutions Ltda",
+                "address": "Av. Paulista, 1000",
+                "city": "São Paulo"
+            }
+        }, {
+            headers: {
+                'Authorization': `Bearer ${hubspotToken}`
+            }
+        });
+
+        console.log(response.data);
     }
 }
